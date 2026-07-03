@@ -78,13 +78,114 @@ padding:7px 10px;font-size:12px;pointer-events:none;backdrop-filter:blur(10px);w
 .method .disc{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:#0a0e11;padding:14px 18px;font-size:12.5px;color:var(--txt2);line-height:1.65}
 .method b{color:var(--txt)}
 footer{max-width:1200px;margin:0 auto;padding:44px 3vw 60px;color:var(--txt3);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:900px){.strip{grid-template-columns:1fr}.intro{max-width:74vw}#panel{width:260px;top:auto;bottom:150px}}
+/* ===== ISLANDS ===== */
+html{scroll-snap-type:y proximity}
+#stage,section.isle{scroll-snap-align:start}
+section.isle{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:1200px;margin:0 auto;padding:100px 3vw 60px}
+.isle .kick{font-size:11px;letter-spacing:.24em;color:var(--forest);font-weight:700;margin-bottom:12px}
+.isle h2{font-size:clamp(24px,3.2vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+.isle .lead{font-size:15px;line-height:1.7;color:var(--txt2);max-width:820px}
+.isle .lead strong{color:var(--txt)}.isle .lead .gr{color:var(--forest)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+nav .links{display:flex;gap:16px;margin-left:26px}
+nav .links a{color:var(--txt2);text-decoration:none;font-size:12px;letter-spacing:.04em}
+nav .links a:hover{color:var(--forest)}
+/* problem */
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.q{border:1px solid var(--line);border-radius:14px;padding:18px;background:#0a0e11;cursor:pointer;transition:.25s}
+.q:hover{border-color:rgba(63,174,106,.45);box-shadow:0 0 26px -14px var(--forest)}
+.q .qn{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:800;margin-bottom:8px}
+.q p{font-size:14.5px;font-weight:700;line-height:1.4}
+.q>span{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease,opacity .4s ease,margin .4s ease;font-size:13px;color:var(--txt2);line-height:1.6;margin-top:0}
+.q.open>span{max-height:220px;opacity:1;margin-top:9px}
+.turn{margin-top:26px;font-size:15px;line-height:1.7;color:var(--txt2);max-width:820px;border-left:3px solid var(--forest);padding-left:16px}
+.turn b{color:var(--txt)}
+/* reasoning */
+.objrow{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.rw{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rwp{border:1px solid var(--line);border-radius:14px;background:#0a0e11;padding:16px}
+.rwp .t{font-size:10px;letter-spacing:.14em;color:var(--txt3);font-weight:800}
+#eng2{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:14px 0}
+#eng2 .e{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.05);transition:.4s}
+#eng2 .e.on{box-shadow:0 0 8px -1px currentColor}
+.formula{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--txt2);border-top:1px solid var(--line);padding-top:10px}
+.formula .pat{color:var(--gold);letter-spacing:.08em}
+.rwm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.rwm div{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.rwm .v{font-size:17px;font-weight:800}.rwm .v.go{color:var(--gold)}.rwm .v.gr{color:var(--forest)}
+.rwm .k{font-size:10px;color:var(--txt3);letter-spacing:.08em}
+.pl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.pl:last-child{border-bottom:0}
+.pl .lv{flex:none;font-size:10px;font-weight:800;color:var(--forest);border:1px solid rgba(63,174,106,.4);border-radius:6px;padding:2px 7px;margin-top:1px}
+.pl b{font-size:13px;display:block}.pl span{font-size:12px;color:var(--txt3);line-height:1.5}
+/* metalayer */
+.migrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.mi{border:1px solid var(--line);border-radius:14px;background:#0a0e11;padding:18px;display:flex;flex-direction:column;transition:.25s}
+.mi:hover{border-color:rgba(155,127,212,.5);box-shadow:0 0 30px -14px var(--violet)}
+.mi .tag{font-size:9.5px;letter-spacing:.14em;color:var(--pink);font-weight:800}
+.mi h3{font-size:15.5px;margin:8px 0}
+.mi p{font-size:12.5px;color:var(--txt2);line-height:1.6;flex:1}
+.mi .cf{margin-top:12px;font-size:11px;color:var(--txt3)}.mi .cf b{color:var(--forest)}
+.pbtn{margin-top:10px;background:transparent;border:1px solid var(--line2);color:var(--txt2);border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer;font-family:inherit;transition:.2s;align-self:flex-start}
+.pbtn:hover{border-color:var(--gold);color:var(--gold)}
+/* disclosure */
+.leap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 14px}
+.lstep{border:1px solid var(--line);border-radius:12px;background:#0a0e11;padding:14px;opacity:.45;transition:.5s}
+.lstep.on{opacity:1;border-color:rgba(63,174,106,.5);box-shadow:0 0 24px -12px var(--forest)}
+.lstep .ln{font-size:9.5px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.lstep h5{font-size:13px;margin:6px 0}
+.lstep p{font-size:11.5px;color:var(--txt2);line-height:1.55}
+.lstep .h{margin-top:8px;font-size:9px;color:var(--forest);font-family:ui-monospace,Menlo,monospace;word-break:break-all;min-height:12px}
+.genbtn{background:rgba(63,174,106,.14);border:1px solid var(--forest);color:#dff5e7;border-radius:10px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.genbtn:hover{box-shadow:0 0 26px -8px var(--forest)}
+.gsig{margin-top:14px;font-size:12.5px;color:var(--txt2);line-height:1.7;display:none}
+.gsig.on{display:block}.gsig .h{color:var(--forest);font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all}
+/* domains + boundaries + cta */
+.domgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.dom{border:1px solid var(--line);border-radius:14px;background:#0a0e11;padding:20px;transition:.25s}
+.dom:hover{border-color:rgba(201,162,63,.5);box-shadow:0 0 30px -14px var(--gold)}
+.dom .ic{font-size:20px;margin-bottom:10px}
+.dom h3{font-size:15.5px;margin-bottom:8px}
+.dom p{font-size:12.5px;color:var(--txt2);line-height:1.6}
+.dom .bdg{display:inline-block;margin-top:12px;font-size:9.5px;letter-spacing:.1em;border:1px solid var(--line2);color:var(--txt3);border-radius:99px;padding:3px 9px}
+.gov{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.gcol{border:1px solid var(--line);border-radius:14px;background:#0a0e11;padding:18px}
+.gcol h3{font-size:13.5px;margin-bottom:4px}.gcol .sub{font-size:10.5px;color:var(--txt3);letter-spacing:.08em;margin-bottom:12px}
+.gcol ul{list-style:none}.gcol li{font-size:12.5px;color:var(--txt2);padding:6px 0 6px 18px;position:relative;line-height:1.5}
+.gcol li::before{content:"·";position:absolute;left:4px;color:var(--forest);font-weight:800}
+.gcol.right li::before{color:var(--gold)}
+.cta-row{margin-top:34px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta{background:var(--forest);color:#06110a;text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:13px 22px;transition:.2s}
+.cta:hover{box-shadow:0 0 34px -8px var(--forest)}
+.cta.ghost{background:transparent;border:1px solid var(--line2);color:var(--txt)}
+/* proof modal */
+#pmodal{position:fixed;inset:0;z-index:50;background:rgba(4,6,8,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+#pmodal.open{display:flex}
+.pbox{width:min(720px,94vw);max-height:84vh;overflow:auto;background:#0b0f12;border:1px solid var(--line2);border-radius:16px;padding:22px}
+.pbox .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.pbox h3{font-size:16px}
+.pbox .pc{background:none;border:0;color:var(--txt3);font-size:18px;cursor:pointer}
+.pbox .ps{font-size:12px;color:var(--txt3);margin-bottom:14px}
+.cstep{border:1px solid var(--line);border-left:3px solid var(--forest);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.cstep .cl{font-size:9.5px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.cstep h5{font-size:13px;margin:4px 0 8px}
+.cstep .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:11px}
+.cstep .k{color:var(--txt3)}.cstep .vv{color:var(--txt2);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+@media(max-width:900px){.strip,.qgrid,.migrid,.domgrid,.leap,.gov,.rw{grid-template-columns:1fr}.intro{max-width:74vw}#panel{width:260px;top:auto;bottom:150px}nav .links{display:none}}
 </style>
 </head>
 <body>
 
 <nav>
   <a class="brand" href="#"><b>ENNOUS</b><span>META-INTELLIGENCE</span></a>
+  <div class="links">
+    <a href="#problem"><span class="l-it">Problema</span><span class="l-en">Problem</span></a>
+    <a href="#reasoning"><span class="l-it">Ragionamento</span><span class="l-en">Reasoning</span></a>
+    <a href="#metalayer">Meta-Layer</a>
+    <a href="#proof"><span class="l-it">Prova</span><span class="l-en">Proof</span></a>
+    <a href="#domains"><span class="l-it">Domini</span><span class="l-en">Domains</span></a>
+  </div>
   <span class="badge"><span class="l-it">PIATTAFORMA · DIMOSTRATIVA</span><span class="l-en">PLATFORM · DEMONSTRATION</span></span>
   <button class="langtog" id="langTog">EN</button>
 </nav>
@@ -142,6 +243,100 @@ footer{max-width:1200px;margin:0 auto;padding:44px 3vw 60px;color:var(--txt3);fo
     <div class="f">sha256 · hash-chained</div></div>
 </div>
 
+<!-- PROBLEM -->
+<section class="isle" id="problem">
+  <div class="kick rv"><span class="l-it">Il problema</span><span class="l-en">The problem</span></div>
+  <h2 class="rv"><span class="l-it">L'IA arriva ovunque.<br>Pochi sanno orchestrarla.</span><span class="l-en">AI is arriving everywhere.<br>Few can orchestrate it.</span></h2>
+  <p class="lead rv"><span class="l-it">Adottare un modello è facile. Orchestrarne cento, al costo giusto e a prova d'audit: questa è la parte difficile. Prima che un decisore, un cliente o un regolatore si fidi di un numero, sei domande decidono tutto.</span><span class="l-en">Adopting a model is easy. Orchestrating a hundred, at the right cost and audit-proof: that is the hard part. Before a decision maker, a client or a regulator trusts a number, six questions decide everything.</span></p>
+  <div class="qgrid rv">
+    <div class="q"><div class="qn"><span class="l-it">01 · IL MODELLO</span><span class="l-en">01 · THE MODEL</span></div><p><span class="l-it">Quale modello, e perché proprio questo?</span><span class="l-en">Which model, and why this one?</span></p><span><span class="l-it">È il migliore per <em>questa</em> decisione, o solo quello già installato? Ogni domanda merita l'analisi giusta, non un default.</span><span class="l-en">Is it the best for <em>this</em> decision, or simply the one already installed? Every question deserves the analysis that fits it, not a default.</span></span></div>
+    <div class="q"><div class="qn"><span class="l-it">02 · IL COSTO</span><span class="l-en">02 · THE COST</span></div><p><span class="l-it">Quando conviene davvero?</span><span class="l-en">When is it even worth it?</span></p><span><span class="l-it">Non ogni decisione richiede un modello pesante. Quando l'IA aggiunge valore oltre il suo costo, e quando il metodo più semplice è quello più onesto?</span><span class="l-en">Not every decision needs a heavy model. When does AI add value over its cost, and when is the simplest method the honest one?</span></span></div>
+    <div class="q"><div class="qn"><span class="l-it">03 · IL SEGNALE</span><span class="l-en">03 · THE SIGNAL</span></div><p><span class="l-it">Tutti i dati utili, o solo i comodi?</span><span class="l-en">All the signal, or the convenient part?</span></p><span><span class="l-it">Ogni fonte utile viene raccolta e riportata a una grammatica comune, o si usa solo il dato più facile da reperire?</span><span class="l-en">Is every useful source captured and brought to one comparable grammar, or only the data that was easy to reach?</span></span></div>
+    <div class="q"><div class="qn"><span class="l-it">04 · LA TRASPARENZA</span><span class="l-en">04 · TRANSPARENCY</span></div><p><span class="l-it">Fuori dalla black box?</span><span class="l-en">Out of the black box?</span></p><span><span class="l-it">Il ragionamento si può aprire e leggere, passo per passo, o fidarsi del risultato è un atto di fede?</span><span class="l-en">Can the reasoning be opened and read, step by step, or is trusting the output an act of faith?</span></span></div>
+    <div class="q"><div class="qn"><span class="l-it">05 · LA MISURA</span><span class="l-en">05 · THE MEASURE</span></div><p><span class="l-it">Efficienza ed errore, misurati?</span><span class="l-en">Efficiency and error, measured?</span></p><span><span class="l-it">Quanta potenza di calcolo consuma, e quanta incertezza resta sulla risposta: valori quantificati e tracciati, non assunti?</span><span class="l-en">How much compute, and how much uncertainty around the answer, quantified and tracked, not assumed?</span></span></div>
+    <div class="q"><div class="qn"><span class="l-it">06 · LA GOVERNANCE</span><span class="l-en">06 · GOVERNANCE</span></div><p><span class="l-it">Chi orchestra i modelli, e cosa emerge?</span><span class="l-en">Who orchestrates the models, and what emerges?</span></p><span><span class="l-it">Quando girano molti modelli, chi li orchestra? E quale schema emerge tra di essi che nessun singolo modello potrebbe cogliere da solo?</span><span class="l-en">When many models run, who orchestrates them? And what pattern surfaces across them that no single model could reach alone?</span></span></div>
+  </div>
+  <p class="turn rv"><span class="l-it">Ennous è l'intelligenza che orchestra le intelligenze: sceglie tra i modelli, raccoglie il segnale, apre il ragionamento, quantifica efficienza ed errore, e lascia una prova. <b>Per costruzione.</b></span><span class="l-en">Ennous is the intelligence that orchestrates the intelligences: it chooses among models, gathers the signal, opens the reasoning, quantifies efficiency and error, and leaves a proof. <b>By construction.</b></span></p>
+</section>
+
+<!-- REASONING -->
+<section class="isle" id="reasoning">
+  <div class="kick rv"><span class="l-it">La Finestra di Ragionamento</span><span class="l-en">The Reasoning Window</span></div>
+  <h2 class="rv"><span class="l-it">Si cambia l'obiettivo,<br>e l'intelligenza si ricompone.</span><span class="l-en">Change the objective,<br>and the intelligence recomposes itself.</span></h2>
+  <p class="lead rv"><span class="l-it">Uno slider ricalcola una formula fissa. Questo no. Cambia l'<strong>obiettivo</strong> e uno strato con brevetto in corso <strong>compone la propria pipeline d'analisi</strong>, <strong class="gr">accende solo il sottoinsieme ottimale</strong> di ~100 motori e mette a riposo gli altri: l'intelligenza gira a una frazione del costo, con la confidenza misurata. E il cervello qui sopra si ricompone con te: <strong>è lo stesso stato</strong>.</span><span class="l-en">A slider recomputes one fixed formula. This does not. Change the <strong>objective</strong> and a patent-pending layer <strong>composes its own analysis pipeline</strong>, <strong class="gr">ignites only the optimal subset</strong> of ~100 engines and idles the rest: intelligence runs at a fraction of the cost, with confidence measured. And the brain above recomposes with you: <strong>same state, two views</strong>.</span></p>
+  <div class="objrow rv" id="objTabs2"></div>
+  <div class="rw rv">
+    <div class="rwp">
+      <span class="t">ADAPTIVE GATING · ~100-ENGINE CATALOGUE</span>
+      <div id="eng2"></div>
+      <div class="formula"><span>E(Mᵢ) = α·Acc − β·Lat − γ·En + δ·Rob</span><span class="pat">PATENT PENDING 11.E2118.12.IT.7 · +5 CIP</span></div>
+      <div class="rwm">
+        <div><div class="v" id="r2cyc">·</div><div class="k"><span class="l-it">CICLO DI ANALISI</span><span class="l-en">ANALYSIS CYCLE</span></div></div>
+        <div><div class="v go" id="r2sav">·</div><div class="k"><span class="l-it">CALCOLO RISPARMIATO</span><span class="l-en">COMPUTE SAVED</span></div></div>
+        <div><div class="v gr">0,90</div><div class="k"><span class="l-it">COPERTURA CONFORMAL</span><span class="l-en">CONFORMAL COVERAGE</span></div></div>
+      </div>
+    </div>
+    <div class="rwp">
+      <span class="t"><span class="l-it">PIPELINE AUTO-COMPOSTA · L1 → L5</span><span class="l-en">AUTO-COMPOSED PIPELINE · L1 → L5</span></span>
+      <div id="pipe2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- METALAYER -->
+<section class="isle" id="metalayer">
+  <div class="kick rv">META-LAYER · ML6 / ML7</div>
+  <h2 class="rv"><span class="l-it">Conclusioni che nessun singolo modello potrebbe raggiungere.</span><span class="l-en">Conclusions no single model could reach.</span></h2>
+  <p class="lead rv"><span class="l-it">Non escono da un modello. Nascono dall'osservare <strong>quali modelli vincono, e come questo cambia nel tempo</strong>: meta-conoscenza sul sistema. Ogni conclusione porta con sé il sottoinsieme di motori che l'ha prodotta, una confidenza calibrata e una catena di prova.</span><span class="l-en">They do not come out of a model. They come from watching <strong>which models win, and how that changes over time</strong>: meta-knowledge about the system. Each conclusion carries the engine subset that produced it, a calibrated confidence, and a proof chain.</span></p>
+  <div class="migrid rv" id="miGrid"></div>
+</section>
+
+<!-- PROOF -->
+<section class="isle" id="proof">
+  <div class="kick rv"><span class="l-it">La prova, generata</span><span class="l-en">The proof, generated</span></div>
+  <h2 class="rv"><span class="l-it">Un pacchetto di prove,<br>non un PDF di policy.</span><span class="l-en">An evidence pack,<br>not a policy PDF.</span></h2>
+  <p class="lead rv"><span class="l-it">La stessa catena di prova che sostiene ogni decisione <strong class="gr">compila da sé il pacchetto di conformità</strong>: la struttura di documentazione tecnica (per esempio AI Act) e gli indicatori di rischio, con l'hash finale come firma. Gli hash che vedi non sono scenografia: <strong>vengono calcolati adesso, nel tuo browser</strong>.</span><span class="l-en">The same proof chain that backs each decision <strong class="gr">compiles the conformity pack itself</strong>: the technical-documentation structure (for example the AI Act) and the risk indicators, with the final hash as a signature. The hashes you see are not scenery: <strong>they are computed now, in your browser</strong>.</span></p>
+  <div class="leap rv" id="leap"></div>
+  <button class="genbtn rv" id="genBtn" onclick="generateProof()">▶ <span class="l-it">Genera il pacchetto di prova</span><span class="l-en">Generate the evidence pack</span></button>
+  <div class="gsig" id="gsig"></div>
+</section>
+
+<!-- DOMAINS -->
+<section class="isle" id="domains">
+  <div class="kick rv"><span class="l-it">Un Ennous per ogni cliente</span><span class="l-en">One Ennous per client</span></div>
+  <h2 class="rv"><span class="l-it">Stesso motore. Molti mondi.</span><span class="l-en">One engine. Many worlds.</span></h2>
+  <p class="lead rv"><span class="l-it">La piattaforma non cambia: cambiano i motori istanziati e i dati d'origine. Ogni cliente riceve il proprio Ennous, sul proprio dominio, con la propria prova, su un indirizzo riservato.</span><span class="l-en">The platform does not change: the instantiated engines and the origin data do. Each client receives their own Ennous, on their own domain, with their own proof, at a private address.</span></p>
+  <div class="domgrid rv">
+    <div class="dom"><div class="ic">◮</div><h3><span class="l-it">Capitale naturale</span><span class="l-en">Natural capital</span></h3>
+      <p><span class="l-it">Foreste e territorio: inventario, crescita, rischio e disclosure, dal telerilevamento alla decisione selvicolturale.</span><span class="l-en">Forests and land: inventory, growth, risk and disclosure, from remote sensing to the silvicultural decision.</span></p>
+      <span class="bdg"><span class="l-it">demo riservata attiva</span><span class="l-en">private demo live</span></span></div>
+    <div class="dom"><div class="ic">◈</div><h3><span class="l-it">Finanza regolata</span><span class="l-en">Regulated finance</span></h3>
+      <p><span class="l-it">Credito, garanzie, frodi e KPI ESG: decisioni a livello di modello rese difendibili sotto AI Act e DORA.</span><span class="l-en">Credit, guarantees, fraud and ESG KPIs: model-level decisions rendered defensible under the AI Act and DORA.</span></p>
+      <span class="bdg"><span class="l-it">demo riservata attiva</span><span class="l-en">private demo live</span></span></div>
+    <div class="dom"><div class="ic">⬡</div><h3><span class="l-it">Infrastrutture ed energia</span><span class="l-en">Infrastructure and energy</span></h3>
+      <p><span class="l-it">Asset reali e telemetria: rendimento, covenant e misura ESG su portafogli di impianti e concessioni.</span><span class="l-en">Real assets and telemetry: yield, covenants and ESG measurement across fleets of plants and concessions.</span></p>
+      <span class="bdg"><span class="l-it">demo riservata attiva</span><span class="l-en">private demo live</span></span></div>
+  </div>
+  <div class="gov rv">
+    <div class="gcol"><h3><span class="l-it">Cosa fa la piattaforma</span><span class="l-en">The platform does</span></h3><div class="sub"><span class="l-it">STRATO DI GOVERNANCE DEI MODELLI</span><span class="l-en">MODEL GOVERNANCE LAYER</span></div>
+      <ul>
+        <li><span class="l-it">Quale modello gira, per ogni decisione, con confidenza calibrata</span><span class="l-en">Which model runs, per decision, with calibrated confidence</span></li>
+        <li><span class="l-it">Calcolo ed errore misurati, non assunti</span><span class="l-en">Compute and error measured, not assumed</span></li>
+        <li><span class="l-it">Conoscenza a livello di sistema che la somma degli strumenti non vede</span><span class="l-en">System-level knowledge the sum of tools cannot see</span></li>
+      </ul></div>
+    <div class="gcol right"><h3><span class="l-it">Cosa resta al cliente</span><span class="l-en">Stays with the client</span></h3><div class="sub"><span class="l-it">PROCESSO · GIUDIZIO · DATI</span><span class="l-en">PROCESS · JUDGEMENT · DATA</span></div>
+      <ul>
+        <li><span class="l-it">Le decisioni di business, sul campo</span><span class="l-en">The business decisions, on the ground</span></li>
+        <li><span class="l-it">La proprietà e il governo dei propri dati</span><span class="l-en">Ownership and governance of their data</span></li>
+        <li><span class="l-it">Il giudizio umano che la piattaforma rende difendibile</span><span class="l-en">The human judgement the platform renders defensible</span></li>
+      </ul></div>
+  </div>
+  <div class="cta-row rv">
+    <a class="cta" href="mailto:info@ecobubble.it?subject=Ennous%20Platform"><span class="l-it">Portiamo Ennous sul vostro dominio &rarr;</span><span class="l-en">Let's bring Ennous to your domain &rarr;</span></a>
+    <a class="cta ghost" href="https://calendly.com/nicola-nescatelli/30min"><span class="l-it">Prenota una call</span><span class="l-en">Book a call</span></a>
+  </div>
+</section>
+
 <div class="method">
   <div class="disc"><b><span class="l-it">Che cosa è reale.</span><span class="l-en">What is real.</span></b>
   <span class="l-it">Il mondo mostrato qui è dimostrativo; la pipeline che seleziona, misura e firma è reale: backtest su 6.745 decisioni, copertura conformal 0,894 contro un target di 0,90, risparmio di calcolo misurato sopra l'80% rispetto all'esecuzione dell'intero catalogo. Architettura depositata (brevetto 11.E2118.12.IT.7, pending, +5 estensioni tecniche candidate).</span><span class="l-en">The world shown here is demonstrative; the pipeline that selects, measures and signs is real: backtest over 6,745 decisions, conformal coverage 0.894 against a 0.90 target, measured compute saving above 80% versus running the whole catalogue. Deposited architecture (patent 11.E2118.12.IT.7, pending, +5 candidate technical extensions).</span></div>
@@ -152,6 +347,13 @@ footer{max-width:1200px;margin:0 auto;padding:44px 3vw 60px;color:var(--txt3);fo
   <span><span class="l-it">v0.1 · 2026 · dimostrazione riservata</span><span class="l-en">v0.1 · 2026 · confidential demonstration</span></span>
 </footer>
 
+<div id="pmodal" role="dialog" aria-modal="true">
+  <div class="pbox">
+    <div class="ph"><h3><span class="l-it">Catena di prova</span><span class="l-en">Proof chain</span></h3><button class="pc" onclick="closeProof()">×</button></div>
+    <div class="ps" id="pmSub"></div>
+    <div id="pmChain"></div>
+  </div>
+</div>
 <script>
 'use strict';
 const T=(it,en)=>document.documentElement.classList.contains('en')?en:it;
@@ -196,11 +398,19 @@ for(let i=1;i<N;i++) if(nodes[i].fam===nodes[i-1].fam) chains.push([i-1,i]);
 /* ===== objectives ===== */
 function subset(seed,n){const set=new Set();let s=seed>>>0;while(set.size<n){s=(s*1103515245+12345)>>>0;set.add(s%N);}return set;}
 const OBJS=[
- {id:'credit', it:'◷ Credito', en:'◷ Credit', n:11, seed:7,  save:'−87%'},
- {id:'fraud',  it:'⚡ Frodi',   en:'⚡ Fraud',  n:7,  seed:23, save:'−92%'},
- {id:'esg',    it:'◆ ESG',     en:'◆ ESG',    n:12, seed:41, save:'−84%'},
- {id:'compl',  it:'⌑ Compliance', en:'⌑ Compliance', n:12, seed:61, save:'−85%'},
- {id:'all',    it:'⨯ Senza gating', en:'⨯ No gating', n:N, seed:0, save:'−0%', ghost:true}
+ {id:'forecast', it:'◷ Previsione', en:'◷ Forecast', n:11, seed:7,  save:'−87%', cyc_it:'giornaliero', cyc_en:'daily',
+  pipe_it:[['L1','Ingest','sensori, serie storiche, contesto territoriale e meteo'],['L2','Feature Fabric','driver del fenomeno, stagionalità, covariate'],['L3','11 motori','GBoost · GP · PINN · profili fisici · scenario MC'],['L4','Meta-fusion','pesata per robustezza; incertezza propagata'],['L5','Decision Hub','previsione con banda calibrata + catena di prova']],
+  pipe_en:[['L1','Ingest','sensors, time series, territorial context and weather'],['L2','Feature Fabric','phenomenon drivers, seasonality, covariates'],['L3','11 engines','GBoost · GP · PINN · physical profiles · scenario MC'],['L4','Meta-fusion','robustness-weighted; uncertainty propagated'],['L5','Decision Hub','forecast with calibrated band + proof chain']]},
+ {id:'anomaly',  it:'⚡ Anomalie',   en:'⚡ Anomalies',  n:7,  seed:23, save:'−92%', cyc_it:'tempo reale', cyc_en:'real-time',
+  pipe_it:[['L1','Stream','eventi ad alta frequenza, grafi, telemetria'],['L2','Feature Fabric','feature di grafo, sequenze, velocità'],['L3','7 motori','GNN · autoencoder · transformer di sequenza · regole'],['L4','Meta-fusion','priorità di latenza; accuratezza entro ~1pp'],['L5','Decision Hub','allerta con confidenza dichiarata + spiegazione']],
+  pipe_en:[['L1','Stream','high-frequency events, graphs, telemetry'],['L2','Feature Fabric','graph features, sequences, velocity'],['L3','7 engines','GNN · autoencoder · sequence transformer · rules'],['L4','Meta-fusion','latency priority; accuracy within ~1pp'],['L5','Decision Hub','flag with stated confidence + rationale']]},
+ {id:'kpi',    it:'◆ KPI certificati', en:'◆ Certified KPIs', n:12, seed:41, save:'−84%', cyc_it:'reporting', cyc_en:'reporting',
+  pipe_it:[['L1','Ingest','dati di controparte, criteri, evidenza documentale'],['L2','Feature Fabric','driver dei KPI, allineamento, provenienza'],['L3','12 motori','stimatore KPI · classificatore di tassonomie · scoring bayesiano · LLM'],['L4','Meta-fusion','profilo conservativo; incertezza esplicita su ogni cifra'],['L5','Decision Hub','KPI calcolato con banda + provenienza']],
+  pipe_en:[['L1','Ingest','counterparty data, criteria, documentary evidence'],['L2','Feature Fabric','KPI drivers, alignment, provenance'],['L3','12 engines','KPI estimator · taxonomy classifier · Bayesian scoring · LLM'],['L4','Meta-fusion','conservative profile; explicit uncertainty on every figure'],['L5','Decision Hub','computed KPI with band + provenance']]},
+ {id:'compl',  it:'⌑ Compliance', en:'⌑ Compliance', n:12, seed:61, save:'−85%', cyc_it:'reporting', cyc_en:'reporting',
+  pipe_it:[['L1','Ingest','model card, lineage dei dati, registri di rischio'],['L2','Feature Fabric','feature del file tecnico, indicatori di rischio'],['L3','12 motori','bias tester · robustezza · monitor di drift · LLM'],['L4','Meta-fusion','robustezza massima; incertezza esplicita per il deposito'],['L5','Decision Hub','file tecnico + firma di deposito']],
+  pipe_en:[['L1','Ingest','model cards, data lineage, risk registers'],['L2','Feature Fabric','technical-file features, risk indicators'],['L3','12 engines','bias tester · robustness · drift monitor · LLM'],['L4','Meta-fusion','maximum robustness; explicit uncertainty for filing'],['L5','Decision Hub','technical file + filing signature']]},
+ {id:'all',    it:'⨯ Senza gating', en:'⨯ No gating', n:N, seed:0, save:'−0%', ghost:true, cyc_it:'·', cyc_en:'·'}
 ];
 OBJS.forEach(o=>o.set=o.id==='all'?new Set(nodes.map(n=>n.i)):subset(o.seed,o.n));
 let cur=0, igniteAt=new Map(), selNode=-1, hoverNode=-1, Q='';
@@ -234,8 +444,8 @@ function spawn(t){const o=OBJS[cur];if(parts.length>=30||rand()>0.4)return;
 function setObj(i){cur=i;const o=OBJS[i];igniteAt.clear();parts=[];
  const now=performance.now();
  o.set.forEach(idx=>{const d=(nodes[idx].pos[0]+560)/1060;igniteAt.set(idx,now+d*850+rand()*260);});
- document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('sel',j===i));
- renderBottom();if(selNode>=0)renderPanel(selNode);}
+ ['#chips','#objTabs2'].forEach(sel=>document.querySelectorAll(sel+' .chip').forEach((c,j)=>c.classList.toggle('sel',j===i)));
+ renderBottom();if(window.renderReason)renderReason();if(selNode>=0)renderPanel(selNode);}
 function lit(idx){const t0=igniteAt.get(idx);if(t0===undefined)return 0;
  return Math.max(0,Math.min(1,(performance.now()-t0)/420));}
 
@@ -394,9 +604,9 @@ function miniLoop(n){miniN=n;}
  requestAnimationFrame(miniDraw);})();
 
 /* ===== chips / bottombar / search / i18n ===== */
-function buildChips(){const box=document.getElementById('chips');box.innerHTML='';
+function buildChips(){['chips','objTabs2'].forEach(id=>{const box=document.getElementById(id);if(!box)return;box.innerHTML='';
  OBJS.forEach((o,i)=>{const b=document.createElement('button');b.className='chip'+(o.ghost?' ghost':'')+(i===cur?' sel':'');
-  b.textContent=T(o.it,o.en);b.onclick=()=>setObj(i);box.appendChild(b);});}
+  b.textContent=T(o.it,o.en);b.onclick=()=>setObj(i);box.appendChild(b);});});}
 function renderBottom(){const o=OBJS[cur];const el=document.getElementById('bottombar');
  const full=o.id==='all';
  el.innerHTML=`<span class="${full?'warn':''}"><b>${o.n}</b>/100 ${T('motori accesi','engines ignited')}</span>
@@ -405,14 +615,89 @@ function renderBottom(){const o=OBJS[cur];const el=document.getElementById('bott
  ${full?`<span class="warn">${T('è ciò che accade senza orchestrazione','this is what happens without orchestration')}</span>`:''}`;}
 document.getElementById('q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();});
 function setPlaceholder(){document.getElementById('q').placeholder=T('cerca un motore… (es. kalman, graph, conformal)','search an engine… (e.g. kalman, graph, conformal)');}
-window.renderI18n=function(){buildChips();renderBottom();setPlaceholder();if(selNode>=0)renderPanel(selNode);};
+/* ===== SHA-256 (sync, real) ===== */
+const SHA256=(function(){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];const rr=(x,n)=>(x>>>n)|(x<<(32-n));return function(msg){const enc=new TextEncoder().encode(msg);const l=enc.length,bl=l*8;const pad=((l+8)>>6)+1<<6;const m=new Uint8Array(pad);m.set(enc);m[l]=0x80;new DataView(m.buffer).setUint32(pad-4,bl>>>0);new DataView(m.buffer).setUint32(pad-8,Math.floor(bl/4294967296));let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;const w=new Int32Array(64),dv=new DataView(m.buffer);for(let i=0;i<pad;i+=64){for(let t2=0;t2<16;t2++)w[t2]=dv.getInt32(i+t2*4);for(let t2=16;t2<64;t2++){const s0=rr(w[t2-15],7)^rr(w[t2-15],18)^(w[t2-15]>>>3);const s1=rr(w[t2-2],17)^rr(w[t2-2],19)^(w[t2-2]>>>10);w[t2]=(w[t2-16]+s0+w[t2-7]+s1)|0;}let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;for(let t2=0;t2<64;t2++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g);const q1=(h+S1+ch+K[t2]+w[t2])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b)^(a&c)^(b&c);const q2=(S0+mj)|0;h=g;g=f;f=e;e=(d+q1)|0;d=c;c=b;b=a;a=(q1+q2)|0;}h0=(h0+a)|0;h1=(h1+b)|0;h2=(h2+c)|0;h3=(h3+d)|0;h4=(h4+e)|0;h5=(h5+f)|0;h6=(h6+g)|0;h7=(h7+h)|0;}return [h0,h1,h2,h3,h4,h5,h6,h7].map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');};})();
+const HH=x=>SHA256(x).slice(0,40);
+
+/* ===== reasoning grid + pipeline ===== */
+let eng2Cells=null;
+function renderReason(){const g2=document.getElementById('eng2');if(!g2)return;
+ if(!eng2Cells){eng2Cells=[];for(let i=0;i<N;i++){const d=document.createElement('div');d.className='e';g2.appendChild(d);eng2Cells.push(d);}}
+ const o=OBJS[cur];
+ eng2Cells.forEach((d,i)=>{const on=o.set.has(i),col=FAMC[nodes[i].fam];
+  d.className='e'+(on?' on':'');d.style.background=on?rgba(col,.85):'rgba(255,255,255,.05)';d.style.color=on?rgba(col,1):'transparent';});
+ const cyc=document.getElementById('r2cyc'),sav=document.getElementById('r2sav');
+ if(cyc)cyc.textContent=T(o.cyc_it,o.cyc_en);if(sav)sav.textContent=o.save;
+ const pb=document.getElementById('pipe2');
+ if(pb){if(o.id==='all')pb.innerHTML='<p style="font-size:13px;color:var(--red);line-height:1.7;padding:10px 0">'+T('Nessuna composizione: girano tutti i motori, il costo è pieno e la qualità non migliora. È ciò che accade senza orchestrazione.','No composition: every engine runs, the cost is full and quality does not improve. This is what happens without orchestration.')+'</p>';
+  else pb.innerHTML=(T(o.pipe_it,o.pipe_en)||[]).map(p=>`<div class="pl"><span class="lv">${p[0]}</span><div><b>${p[1]}</b><span>${p[2]}</span></div></div>`).join('');}}
+
+/* ===== meta-layer cards + proof modal ===== */
+const MI=[
+ {tag:'ML6 · FINGERPRINT',key:'fp',c:88,h_it:'Il rischio di concentrazione nascosto',h_en:'The hidden concentration risk',
+  p_it:'Tre portafogli, in domini diversi, vincono con la stessa pipeline: il loro rischio si muove insieme. Nessun modello per portafoglio lo vede; la struttura di quali modelli vincono, sì.',
+  p_en:'Three portfolios, in different domains, win with the same pipeline: their risk moves together. No per-portfolio model sees it; the structure of which models win does.'},
+ {tag:'ML7 · META-PATTERN',key:'dr',c:84,h_it:'Prevede il proprio drift',h_en:'It predicts its own drift',
+  p_it:'La pipeline ottimale sta derivando: il sistema pre-riscalda il successore e si ricompone prima che l\'accuratezza degradi. Anticipo medio sul cambio di regime: ~7–9 giorni.',
+  p_en:'The optimal pipeline is drifting: the system pre-warms the successor and recomposes before accuracy degrades. Mean lead time on regime change: ~7–9 days.'},
+ {tag:'ML6 · TRANSFER',key:'tr',c:90,h_it:'Un dominio nuovo parte già esperto',h_en:'A new domain starts already expert',
+  p_it:'Un nuovo cliente eredita la configurazione vincente dai vicini più prossimi per fingerprint: parte da un warm-start illustrativo vicino all\'85%, non da zero. Onboarding oltre 10 volte più rapido.',
+  p_en:'A new client inherits the winning configuration from its nearest fingerprint neighbours: it starts at an illustrative warm-start near 85%, not from zero. Onboarding more than 10× faster.'}
+];
+function buildMI2(){const g=document.getElementById('miGrid');if(!g)return;
+ g.innerHTML=MI.map(m=>`<div class="mi"><span class="tag">${m.tag}</span><h3>${T(m.h_it,m.h_en)}</h3><p>${T(m.p_it,m.p_en)}</p>
+  <div class="cf"><b>${m.c}%</b> ${T('confidenza calibrata','calibrated confidence')}</div>
+  <button class="pbtn" onclick="openProof('${m.key}','${T(m.h_it,m.h_en).replace(/'/g,'’')}',${m.c})">⛓ ${T('Catena di prova','Proof chain')}</button></div>`).join('');}
+function openProof(key,title,conf){const now=new Date();const ts=mn=>new Date(now-mn*60000).toISOString().replace('T',' ').slice(0,19)+' UTC';
+ const steps=[
+  {l:'L1 · DATA',h:T('Acquisizione e armonizzazione','Acquisition & harmonisation'),kv:[[T('sorgenti','sources'),T('serie multi-sorgente · registri · telemetria','multi-source series · registries · telemetry')],['timestamp',ts(44)],['hash','sha256:'+HH(key+'L1')]]},
+  {l:'L2 · DESCRIPTOR',h:'Feature Fabric',kv:[['features',T('driver · provenienza · covariate','drivers · provenance · covariates')],['version','feature-fabric v1.4'],['hash','sha256:'+HH(key+'L2')]]},
+  {l:'L3 · ENGINES',h:T('Sottoinsieme selezionato ed eseguito','Selected subset executed'),kv:[[T('catalogo','catalogue'),'~100 · ~1/10 '+T('accesi dal gating','ignited by gating')],['saving','−87% '+T('vs eseguire tutto','vs run-everything')],['hash','sha256:'+HH(key+'L3')]]},
+  {l:'L4 · FUSION',h:T('Meta-fusione e calibrazione','Meta-fusion & calibration'),kv:[['gating','α·Acc − β·Lat − γ·En + δ·Rob'],[T('banda','band'),'conformal · coverage 0.90'],[T('confidenza','confidence'),conf+'%'],['hash','sha256:'+HH(key+'L4')]]},
+  {l:'L5 · DECISION',h:title,kv:[[T('firma','signature'),'sha256:'+(()=>{let p='genesis';for(const k of['L1','L2','L3','L4','L5'])p=SHA256(p+key+k).slice(0,16);return p;})()]]}
+ ];
+ document.getElementById('pmSub').textContent=T('Indicazione «'+title+'» · confidenza '+conf+'% · ogni passo con hash, in catena.','Indication “'+title+'” · confidence '+conf+'% · every step hashed and chained.');
+ document.getElementById('pmChain').innerHTML=steps.map(s=>`<div class="cstep"><div class="cl">${s.l}</div><h5>${s.h}</h5><div class="kv">${s.kv.map(([k,v])=>`<div class="k">${k}</div><div class="vv">${v}</div>`).join('')}</div></div>`).join('');
+ document.getElementById('pmodal').classList.add('open');}
+function closeProof(){document.getElementById('pmodal').classList.remove('open');}
+document.getElementById('pmodal').addEventListener('click',e=>{if(e.target.id==='pmodal')closeProof();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProof();});
+
+/* ===== evidence pack generator ===== */
+const LEAP=[
+ {n:'1 · SCOPE',h_it:'Perimetro e classe di rischio',h_en:'Scope & risk class',p_it:'Ogni sistema individuato e classificato; usi ad alto rischio identificati, con registro e finalità.',p_en:'Each system located and classified; high-risk uses identified, with register and intended purpose.'},
+ {n:'2 · DATA',h_it:'Dati e bias',h_en:'Data & bias',p_it:'Lineage di addestramento e input, test di qualità e di bias; ogni cifra col suo sottoinsieme e la banda.',p_en:'Training and input lineage, quality and bias tests; each figure with its subset and band.'},
+ {n:'3 · RISK',h_it:'Rischio e controlli',h_en:'Risk & controls',p_it:'Registro dei rischi e controlli; robustezza, drift ed evidenza degli incidenti registrati.',p_en:'Risk register and controls; robustness, drift and incident evidence logged.'},
+ {n:'4 · AUDIT',h_it:'Monitoraggio e audit',h_en:'Monitoring & audit',p_it:'File tecnico compilato; ogni decisione ripercorribile fino al dato, con firma.',p_en:'Technical file compiled; each decision retraceable to the data, with a signature.'}
+];
+let leapDone=false;
+function buildLEAP2(){const el=document.getElementById('leap');if(!el||leapDone)return;
+ el.innerHTML=LEAP.map(s=>`<div class="lstep"><div class="ln">${s.n}</div><h5>${T(s.h_it,s.h_en)}</h5><p>${T(s.p_it,s.p_en)}</p><div class="h"></div></div>`).join('');}
+function generateProof(){leapDone=true;
+ const steps=[...document.querySelectorAll('.lstep')];
+ steps.forEach((el,i)=>setTimeout(()=>{el.classList.add('on');el.querySelector('.h').textContent='sha256:'+HH('LEAP'+i+Date.now());},i*430));
+ setTimeout(()=>{const sig=document.getElementById('gsig');sig.classList.add('on');
+  let p='genesis';['S','D','R','A'].forEach(k=>p=SHA256(p+k).slice(0,16));
+  sig.innerHTML='<b>'+T('Pacchetto compilato.','Pack compiled.')+'</b> '+T('Ogni metrica è riconducibile al dato grezzo, con incertezza calibrata.','Every metric is traceable to the raw data, with calibrated uncertainty.')+'<br>'+T('Firma di deposito','Filing signature')+': <span class="h">sha256:'+SHA256(p+'ENNOUS-PLATFORM').slice(0,48)+'</span> · tamper-evident. <i style="color:var(--txt3);font-style:normal;font-size:11px">'+T('dimostrativo · pipeline reale','demonstrative · real pipeline')+'</i>';
+ },steps.length*430+200);
+ document.getElementById('genBtn').innerHTML='✓ <span class="l-it">Generato</span><span class="l-en">Generated</span>';}
+
+/* ===== reveal + problem cards ===== */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px 100px 0px'});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv:not(.on)').forEach(el=>el.classList.add('on')),2200);
+document.querySelectorAll('#problem .q').forEach(c=>{c.setAttribute('tabindex','0');c.setAttribute('role','button');c.setAttribute('aria-expanded','false');
+ const tg=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o?'true':'false');};
+ c.addEventListener('click',tg);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
+
+window.renderI18n=function(){buildChips();renderBottom();setPlaceholder();renderReason();buildMI2();if(!leapDone)buildLEAP2();if(selNode>=0)renderPanel(selNode);};
 (function(){var b=document.getElementById('langTog');
  function setLang(l){document.documentElement.classList.toggle('en',l==='en');b.textContent=l==='en'?'IT':'EN';
   try{localStorage.ennousPlatLang=l;}catch(e){}window.renderI18n();}
  b.onclick=function(){setLang(document.documentElement.classList.contains('en')?'it':'en');};
  var s='it';try{s=localStorage.ennousPlatLang||'it';}catch(e){}setLang(s);})();
 buildChips();setObj(0);setPlaceholder();
-const hh={credit:0,fraud:1,esg:2,compl:3,all:4}[location.hash.slice(1)];if(hh!==undefined)setObj(hh);
+const hh={forecast:0,anomaly:1,kpi:2,compl:3,all:4}[location.hash.slice(1)];if(hh!==undefined)setObj(hh);
 </script>
 </body>
 </html>
