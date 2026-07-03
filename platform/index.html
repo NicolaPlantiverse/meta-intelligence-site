@@ -159,6 +159,57 @@ nav .links a:hover{color:var(--forest)}
 .cta{background:var(--forest);color:#06110a;text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:13px 22px;transition:.2s}
 .cta:hover{box-shadow:0 0 34px -8px var(--forest)}
 .cta.ghost{background:transparent;border:1px solid var(--line2);color:var(--txt)}
+/* ===== LAB ===== */
+.lab2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:26px}
+.labp{border:1px solid var(--line);border-radius:14px;background:#0a0e11;padding:18px}
+.labp .t{font-size:10px;letter-spacing:.14em;color:var(--txt3);font-weight:800;display:block;margin-bottom:12px}
+.mtabs{display:flex;gap:8px;margin-bottom:14px}
+.mtab{background:transparent;border:1px solid var(--line2);color:var(--txt2);border-radius:8px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+.mtab.sel{border-color:var(--forest);color:#dff5e7;background:rgba(63,174,106,.12)}
+.mpane{display:none}.mpane.sel{display:block}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;font-size:12px;color:var(--txt2);margin-bottom:8px}
+.ctl label{white-space:nowrap}
+.ctl input[type=range]{width:100%;accent-color:var(--forest)}
+.ctl .val{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--forest);min-width:44px;text-align:right}
+.ctl select,.ctl input[type=number]{background:#0d1216;border:1px solid var(--line2);color:var(--txt);border-radius:7px;padding:5px 8px;font-family:inherit;font-size:12px;width:100%}
+textarea#csvIn{width:100%;height:120px;background:#0d1216;border:1px solid var(--line2);border-radius:8px;color:var(--txt);font-family:ui-monospace,Menlo,monospace;font-size:11px;padding:10px;resize:vertical}
+.filein{font-size:12px;color:var(--txt2)}
+.filein input{margin-top:6px;font-size:11px;color:var(--txt3)}
+#dataPrev{width:100%;height:84px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.35);margin-top:12px}
+.dmeta{margin-top:8px;font-size:10.5px;color:var(--txt3);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.runbtn{width:100%;margin-top:16px;background:rgba(63,174,106,.16);border:1px solid var(--forest);color:#dff5e7;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s}
+.runbtn:hover{box-shadow:0 0 28px -8px var(--forest)}
+.runbtn:disabled{opacity:.5;cursor:wait}
+/* code */
+.codewrap{display:grid;grid-template-columns:230px 1fr;gap:14px;margin-top:26px}
+.codelist{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}
+.citem{text-align:left;background:#0a0e11;border:1px solid var(--line);color:var(--txt2);border-radius:9px;padding:9px 12px;font-size:12px;cursor:pointer;font-family:inherit;transition:.2s;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.citem:hover{border-color:var(--line2);color:var(--txt)}
+.citem.sel{border-color:var(--forest);color:#dff5e7;background:rgba(63,174,106,.1)}
+.citem i{font-style:normal;font-size:9px;padding:2px 6px;border-radius:99px;border:1px solid currentColor;opacity:.75}
+.codepane{border:1px solid var(--line);border-radius:14px;background:#080b0d;padding:0;overflow:hidden}
+.codehead{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line);font-size:11px;color:var(--txt3)}
+.codehead b{color:var(--txt);font-size:13px}
+pre#codeSrc{margin:0;padding:16px;max-height:460px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;color:#b9d4c2;white-space:pre;tab-size:2}
+/* outputs */
+.omet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 14px}
+.omet div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0a0e11}
+.omet .v{font-size:19px;font-weight:800}.omet .v.gr{color:var(--forest)}.omet .v.go{color:var(--gold)}.omet .v.cy{color:var(--cyan)}
+.omet .k{font-size:9.5px;color:var(--txt3);letter-spacing:.08em;margin-top:2px}
+#labChart{width:100%;height:280px;border:1px solid var(--line);border-radius:12px;background:#080b0d}
+.lb{width:100%;border-collapse:collapse;margin-top:14px;font-size:11.5px}
+.lb th{text-align:left;color:var(--txt3);font-size:9.5px;letter-spacing:.1em;padding:6px 8px;border-bottom:1px solid var(--line2)}
+.lb td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--txt2);font-family:ui-monospace,Menlo,monospace}
+.lb td:first-child{font-family:inherit;color:var(--txt)}
+.lb .on{color:var(--forest);font-weight:700}
+.lb .off{color:var(--txt3)}
+.chain{margin-top:16px;display:flex;flex-direction:column;gap:4px;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--txt3)}
+.chain b{color:var(--gold);font-weight:700;margin-right:8px}
+.chain .hh{color:var(--forest);word-break:break-all}
+.dl{margin-top:16px;display:inline-block;background:transparent;border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:10px 16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.dl:hover{border-color:var(--gold);color:var(--gold)}
+.labnote{margin-top:10px;font-size:11px;color:var(--txt3)}
+@media(max-width:900px){.lab2,.codewrap{grid-template-columns:1fr}.omet{grid-template-columns:1fr 1fr}}
 /* proof modal */
 #pmodal{position:fixed;inset:0;z-index:50;background:rgba(4,6,8,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
 #pmodal.open{display:flex}
@@ -182,6 +233,7 @@ nav .links a:hover{color:var(--forest)}
   <div class="links">
     <a href="#problem"><span class="l-it">Problema</span><span class="l-en">Problem</span></a>
     <a href="#reasoning"><span class="l-it">Ragionamento</span><span class="l-en">Reasoning</span></a>
+    <a href="#inputs"><span class="l-it">Laboratorio</span><span class="l-en">Workbench</span></a>
     <a href="#metalayer">Meta-Layer</a>
     <a href="#proof"><span class="l-it">Prova</span><span class="l-en">Proof</span></a>
     <a href="#domains"><span class="l-it">Domini</span><span class="l-en">Domains</span></a>
@@ -283,6 +335,81 @@ nav .links a:hover{color:var(--forest)}
   </div>
 </section>
 
+<!-- LAB: INPUTS -->
+<section class="isle" id="inputs">
+  <div class="kick rv"><span class="l-it">Laboratorio · 01 · gli input</span><span class="l-en">Workbench · 01 · the inputs</span></div>
+  <h2 class="rv"><span class="l-it">Da qui in poi la pagina non racconta: esegue.</span><span class="l-en">From here on the page does not narrate: it executes.</span></h2>
+  <p class="lead rv"><span class="l-it">Porta una serie temporale vera: generala con i controlli, incollala o carica un file. <strong>I dati non lasciano il browser.</strong> Poi regola l'obiettivo e i vincoli: orizzonte, copertura, budget di calcolo e i pesi del gating. Il bottone esegue la pipeline completa, sul serio.</span><span class="l-en">Bring a real time series: generate it with the controls, paste it or load a file. <strong>The data never leaves the browser.</strong> Then set the objective and the constraints: horizon, coverage, compute budget and the gating weights. The button runs the whole pipeline, for real.</span></p>
+  <div class="lab2 rv">
+    <div class="labp">
+      <span class="t"><span class="l-it">SORGENTE DATI</span><span class="l-en">DATA SOURCE</span></span>
+      <div class="mtabs">
+        <button class="mtab sel" data-m="gen" onclick="labMode('gen')"><span class="l-it">Genera</span><span class="l-en">Generate</span></button>
+        <button class="mtab" data-m="csv" onclick="labMode('csv')"><span class="l-it">Incolla</span><span class="l-en">Paste</span></button>
+        <button class="mtab" data-m="file" onclick="labMode('file')">File</button>
+      </div>
+      <div class="mpane sel" data-m="gen">
+        <div class="ctl">
+          <label><span class="l-it">punti</span><span class="l-en">points</span></label><input type="range" id="gN" min="120" max="900" value="420" oninput="genSeries()"><span class="val" id="gNv">420</span>
+          <label>trend</label><input type="range" id="gT" min="0" max="100" value="35" oninput="genSeries()"><span class="val" id="gTv">0.35</span>
+          <label><span class="l-it">stagionalità</span><span class="l-en">seasonality</span></label><input type="range" id="gS" min="0" max="100" value="55" oninput="genSeries()"><span class="val" id="gSv">0.55</span>
+          <label><span class="l-it">rumore</span><span class="l-en">noise</span></label><input type="range" id="gR" min="0" max="100" value="30" oninput="genSeries()"><span class="val" id="gRv">0.30</span>
+          <label>shock</label><input type="range" id="gK" min="0" max="100" value="40" oninput="genSeries()"><span class="val" id="gKv">0.40</span>
+          <label>seed</label><input type="number" id="gSeed" value="7" min="1" max="9999" oninput="genSeries()"><span class="val"></span>
+        </div>
+      </div>
+      <div class="mpane" data-m="csv">
+        <textarea id="csvIn" spellcheck="false" placeholder="128.4&#10;131.2&#10;129.8&#10;… (una colonna di numeri, o CSV: l'ultima colonna numerica viene usata)" oninput="labFromCSV()"></textarea>
+      </div>
+      <div class="mpane" data-m="file">
+        <div class="filein"><span class="l-it">Carica un .csv o .txt: viene letto in locale, nessun invio.</span><span class="l-en">Load a .csv or .txt: read locally, nothing is sent.</span><br><input type="file" id="fileIn" accept=".csv,.txt,text/plain,text/csv"></div>
+      </div>
+      <canvas id="dataPrev"></canvas>
+      <div class="dmeta" id="dataMeta"></div>
+    </div>
+    <div class="labp">
+      <span class="t"><span class="l-it">OBIETTIVO E VINCOLI</span><span class="l-en">OBJECTIVE AND CONSTRAINTS</span></span>
+      <div class="ctl">
+        <label><span class="l-it">orizzonte</span><span class="l-en">horizon</span></label><input type="range" id="pH" min="4" max="48" value="12" oninput="labVals()"><span class="val" id="pHv">12</span>
+        <label><span class="l-it">copertura target</span><span class="l-en">target coverage</span></label><select id="pCov" onchange="labVals()"><option value="0.8">80%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option></select><span class="val"></span>
+        <label><span class="l-it">budget di calcolo</span><span class="l-en">compute budget</span></label><input type="range" id="pB" min="10" max="100" value="45" oninput="labVals()"><span class="val" id="pBv">45%</span>
+        <label>α · Acc</label><input type="range" id="wA" min="0" max="100" value="55" oninput="labVals()"><span class="val" id="wAv">0.55</span>
+        <label>β · Lat</label><input type="range" id="wB" min="0" max="100" value="20" oninput="labVals()"><span class="val" id="wBv">0.20</span>
+        <label>γ · En</label><input type="range" id="wG" min="0" max="100" value="15" oninput="labVals()"><span class="val" id="wGv">0.15</span>
+        <label>δ · Rob</label><input type="range" id="wD" min="0" max="100" value="20" oninput="labVals()"><span class="val" id="wDv">0.20</span>
+      </div>
+      <button class="runbtn" id="runBtn" onclick="labRun()">▶ <span class="l-it">Esegui la pipeline</span><span class="l-en">Run the pipeline</span></button>
+      <div class="labnote"><span class="l-it">Backtest con split addestramento / calibrazione / test; latenze misurate; energia = proxy dichiarato per motore.</span><span class="l-en">Backtest with train / calibration / test split; measured latencies; energy = declared per-engine proxy.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB: CODE -->
+<section class="isle" id="code">
+  <div class="kick rv"><span class="l-it">Laboratorio · 02 · il codice dei motori</span><span class="l-en">Workbench · 02 · the engine code</span></div>
+  <h2 class="rv"><span class="l-it">Il codice che vedi<br>è il codice che gira.</span><span class="l-en">The code you see<br>is the code that runs.</span></h2>
+  <p class="lead rv"><span class="l-it">Ogni motore è una funzione pura. Il sorgente qui sotto è <strong>estratto a runtime dalla pagina stessa</strong>, non una copia di cortesia: ciò che leggi è esattamente ciò che l'output esegue. In fondo alla lista, anche il gating a budget e la calibrazione conformal.</span><span class="l-en">Every engine is a pure function. The source below is <strong>extracted at runtime from the page itself</strong>, not a courtesy copy: what you read is exactly what the output executes. At the end of the list, the budget gating and the conformal calibration too.</span></p>
+  <div class="codewrap rv">
+    <div class="codelist" id="codeList"></div>
+    <div class="codepane">
+      <div class="codehead"><b id="codeName"></b><span id="codeCost"></span></div>
+      <pre id="codeSrc"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- LAB: OUTPUTS -->
+<section class="isle" id="outputs">
+  <div class="kick rv"><span class="l-it">Laboratorio · 03 · gli output</span><span class="l-en">Workbench · 03 · the outputs</span></div>
+  <h2 class="rv"><span class="l-it">Misurati, non affermati.</span><span class="l-en">Measured, not asserted.</span></h2>
+  <p class="lead rv" id="outStatus"><span class="l-it">Ogni numero qui sotto viene dalla tua serie: errori sul backtest, latenze cronometrate, gating a budget, banda conformal e <strong class="gr">copertura empirica misurata sul test</strong>. E ogni passo lascia un hash, in catena.</span><span class="l-en">Every number below comes from your series: backtest errors, timed latencies, budget gating, conformal band and <strong class="gr">empirical coverage measured on the test set</strong>. And every step leaves a hash, chained.</span></p>
+  <div class="omet rv" id="oMet"></div>
+  <canvas id="labChart" class="rv"></canvas>
+  <div class="rv" style="overflow-x:auto"><table class="lb" id="lbT"></table></div>
+  <div class="chain rv" id="oChain"></div>
+  <button class="dl rv" id="dlBtn" onclick="labDownload()" style="display:none">⬇ <span class="l-it">Scarica il report della run (JSON, con catena di hash)</span><span class="l-en">Download the run report (JSON, with hash chain)</span></button>
+</section>
+
 <!-- METALAYER -->
 <section class="isle" id="metalayer">
   <div class="kick rv">META-LAYER · ML6 / ML7</div>
@@ -339,7 +466,7 @@ nav .links a:hover{color:var(--forest)}
 
 <div class="method">
   <div class="disc"><b><span class="l-it">Che cosa è reale.</span><span class="l-en">What is real.</span></b>
-  <span class="l-it">Il mondo mostrato qui è dimostrativo; la pipeline che seleziona, misura e firma è reale: backtest su 6.745 decisioni, copertura conformal 0,894 contro un target di 0,90, risparmio di calcolo misurato sopra l'80% rispetto all'esecuzione dell'intero catalogo. Architettura depositata (brevetto 11.E2118.12.IT.7, pending, +5 estensioni tecniche candidate).</span><span class="l-en">The world shown here is demonstrative; the pipeline that selects, measures and signs is real: backtest over 6,745 decisions, conformal coverage 0.894 against a 0.90 target, measured compute saving above 80% versus running the whole catalogue. Deposited architecture (patent 11.E2118.12.IT.7, pending, +5 candidate technical extensions).</span></div>
+  <span class="l-it">Il Laboratorio esegue davvero i motori in questa pagina: errori, latenze e copertura sono misurati sulla serie che porti tu, e i dati non lasciano il browser. Il cervello 3D e le sezioni narrative sono dimostrativi; la pipeline di piattaforma che seleziona, misura e firma è reale: backtest su 6.745 decisioni, copertura conformal 0,894 contro un target di 0,90, risparmio di calcolo misurato sopra l'80% rispetto all'esecuzione dell'intero catalogo. Architettura depositata (brevetto 11.E2118.12.IT.7, pending, +5 estensioni tecniche candidate).</span><span class="l-en">The Workbench truly executes the engines in this page: errors, latencies and coverage are measured on the series you bring, and the data never leaves the browser. The 3D brain and the narrative sections are demonstrative; the platform pipeline that selects, measures and signs is real: backtest over 6,745 decisions, conformal coverage 0.894 against a 0.90 target, measured compute saving above 80% versus running the whole catalogue. Deposited architecture (patent 11.E2118.12.IT.7, pending, +5 candidate technical extensions).</span></div>
 </div>
 
 <footer>
@@ -682,6 +809,326 @@ function generateProof(){leapDone=true;
  },steps.length*430+200);
  document.getElementById('genBtn').innerHTML='✓ <span class="l-it">Generato</span><span class="l-en">Generated</span>';}
 
+/* ===================================================================
+   WORKBENCH · real engines, really executed in this browser.
+   Every function below is pure; the Code section shows fn.toString().
+   =================================================================== */
+function eng_persistence(tr,h){
+  const v=tr[tr.length-1];
+  return Array(h).fill(v);
+}
+function eng_movingAverage(tr,h){
+  const k=Math.min(12,tr.length);
+  let s=0;
+  for(let i=tr.length-k;i<tr.length;i++)s+=tr[i];
+  return Array(h).fill(s/k);
+}
+function eng_ewma(tr,h){
+  const a=0.3;
+  let s=tr[0];
+  for(let i=1;i<tr.length;i++)s=a*tr[i]+(1-a)*s;
+  return Array(h).fill(s);
+}
+function eng_linearDrift(tr,h){
+  const n=tr.length;
+  let sx=0,sy=0,sxy=0,sxx=0;
+  for(let i=0;i<n;i++){sx+=i;sy+=tr[i];sxy+=i*tr[i];sxx+=i*i;}
+  const den=n*sxx-sx*sx||1;
+  const b=(n*sxy-sx*sy)/den, a=(sy-b*sx)/n;
+  const out=[];
+  for(let i=1;i<=h;i++)out.push(a+b*(n-1+i));
+  return out;
+}
+function eng_holt(tr,h){
+  const a=0.35,g=0.15;
+  let l=tr[0], t=tr.length>1?tr[1]-tr[0]:0;
+  for(let i=1;i<tr.length;i++){
+    const pl=l;
+    l=a*tr[i]+(1-a)*(l+t);
+    t=g*(l-pl)+(1-g)*t;
+  }
+  const out=[];
+  for(let i=1;i<=h;i++)out.push(l+t*i);
+  return out;
+}
+function eng_theta(tr,h){
+  const d=eng_linearDrift(tr,h), e=eng_ewma(tr,h);
+  return d.map((v,i)=>0.5*v+0.5*e[i]);
+}
+function detectSeason(tr){
+  const n=tr.length, mean=tr.reduce((a,b)=>a+b,0)/n;
+  const den=tr.reduce((s,v)=>s+(v-mean)*(v-mean),0)||1;
+  let best=1,bestR=0.25;
+  for(let m=4;m<=Math.min(48,n>>2);m++){
+    let num=0;
+    for(let i=m;i<n;i++)num+=(tr[i]-mean)*(tr[i-m]-mean);
+    const r=num/den;
+    if(r>bestR){bestR=r;best=m;}
+  }
+  return best;
+}
+function eng_seasonalNaive(tr,h){
+  const m=detectSeason(tr);
+  if(m<2)return eng_persistence(tr,h);
+  const out=[];
+  for(let i=0;i<h;i++)out.push(tr[tr.length-m+(i%m)]);
+  return out;
+}
+function eng_seasonalProfile(tr,h){
+  const m=detectSeason(tr);
+  if(m<2)return eng_linearDrift(tr,h);
+  const prof=new Array(m).fill(0),cnt=new Array(m).fill(0);
+  for(let i=0;i<tr.length;i++){prof[i%m]+=tr[i];cnt[i%m]++;}
+  const mean=tr.reduce((a,b)=>a+b,0)/tr.length;
+  const base=eng_linearDrift(tr,h), out=[];
+  for(let i=0;i<h;i++){
+    const j=(tr.length+i)%m;
+    out.push(base[i]+(cnt[j]?prof[j]/cnt[j]-mean:0));
+  }
+  return out;
+}
+function eng_kalmanLevel(tr,h){
+  let x=tr[0],p=1;
+  const q=0.02,r=0.6;
+  for(let i=1;i<tr.length;i++){
+    p+=q;
+    const k=p/(p+r);
+    x=x+k*(tr[i]-x);
+    p*=(1-k);
+  }
+  return Array(h).fill(x);
+}
+function eng_ridgeAR3(tr,h){
+  const p=3,lam=2.0;
+  if(tr.length<p+6)return eng_persistence(tr,h);
+  const X=[],y=[];
+  for(let i=p;i<tr.length;i++){X.push([1,tr[i-1],tr[i-2],tr[i-3]]);y.push(tr[i]);}
+  const d=4, A=Array.from({length:d},()=>new Array(d).fill(0)), b=new Array(d).fill(0);
+  for(let r2=0;r2<X.length;r2++)for(let i=0;i<d;i++){
+    b[i]+=X[r2][i]*y[r2];
+    for(let j=0;j<d;j++)A[i][j]+=X[r2][i]*X[r2][j];
+  }
+  for(let i=1;i<d;i++)A[i][i]+=lam;
+  for(let c=0;c<d;c++){
+    let piv=c;
+    for(let r2=c+1;r2<d;r2++)if(Math.abs(A[r2][c])>Math.abs(A[piv][c]))piv=r2;
+    [A[c],A[piv]]=[A[piv],A[c]];[b[c],b[piv]]=[b[piv],b[c]];
+    const pv=A[c][c]||1e-9;
+    for(let r2=c+1;r2<d;r2++){
+      const f=A[r2][c]/pv;
+      for(let j=c;j<d;j++)A[r2][j]-=f*A[c][j];
+      b[r2]-=f*b[c];
+    }
+  }
+  const w=new Array(d).fill(0);
+  for(let i=d-1;i>=0;i--){
+    let s=b[i];
+    for(let j=i+1;j<d;j++)s-=A[i][j]*w[j];
+    w[i]=s/(A[i][i]||1e-9);
+  }
+  const hist=tr.slice(),out=[];
+  for(let i=0;i<h;i++){
+    const n=hist.length;
+    const v=w[0]+w[1]*hist[n-1]+w[2]*hist[n-2]+w[3]*hist[n-3];
+    out.push(v);hist.push(v);
+  }
+  return out;
+}
+function eng_knnAnalog(tr,h){
+  const w=8,k=3;
+  if(tr.length<w+h+10)return eng_movingAverage(tr,h);
+  const q=tr.slice(-w),cands=[];
+  for(let s=0;s+w+h<=tr.length-1;s++){
+    let d2=0;
+    for(let j=0;j<w;j++){const df=tr[s+j]-q[j];d2+=df*df;}
+    cands.push([d2,s]);
+  }
+  cands.sort((a,b)=>a[0]-b[0]);
+  const kk=Math.min(k,cands.length), out=new Array(h).fill(0);
+  for(let i=0;i<kk;i++){
+    const s=cands[i][1];
+    for(let j=0;j<h;j++)out[j]+=tr[s+w+j];
+  }
+  return out.map(v=>v/kk);
+}
+function gatingBudget(stats,budget,w){
+  // E(Mi) = a*Acc - b*Lat - g*En + d*Rob, each term normalised to [0,1].
+  // Greedy knapsack on E per unit of energy cost, within the budget.
+  const sc=stats.map(s=>({id:s.id,cost:s.cost,E:w.a*s.acc-w.b*s.lat-w.g*s.en+w.d*s.rob}));
+  const byRatio=[...sc].sort((x,y)=>(y.E/y.cost)-(x.E/x.cost));
+  const sel=[]; let used=0;
+  for(const m of byRatio){
+    if(m.E<=0)continue;
+    if(used+m.cost<=budget){sel.push(m.id);used+=m.cost;}
+  }
+  if(!sel.length&&byRatio.length){sel.push(byRatio[0].id);used=byRatio[0].cost;}
+  return {selected:sel,used,scores:sc};
+}
+function conformalQ(residuals,cov){
+  // split-conformal quantile with finite-sample correction
+  const s=[...residuals].sort((a,b)=>a-b);
+  const k=Math.min(s.length-1,Math.ceil((s.length+1)*cov)-1);
+  return s[Math.max(0,k)];
+}
+const LAB_ENGINES=[
+ {id:'persistence',name:'Persistence',fam:'g',cost:1,fn:eng_persistence},
+ {id:'movavg',name:'Moving average',fam:'g',cost:2,fn:eng_movingAverage},
+ {id:'ewma',name:'EWMA',fam:'g',cost:2,fn:eng_ewma},
+ {id:'drift',name:'Linear drift · OLS',fam:'g',cost:3,fn:eng_linearDrift},
+ {id:'holt',name:'Holt · level+trend',fam:'g',cost:4,fn:eng_holt},
+ {id:'theta',name:'Theta blend',fam:'g',cost:4,fn:eng_theta},
+ {id:'snaive',name:'Seasonal naive',fam:'c',cost:3,fn:eng_seasonalNaive},
+ {id:'sprofile',name:'Seasonal profile',fam:'c',cost:4,fn:eng_seasonalProfile},
+ {id:'kalman',name:'Kalman · local level',fam:'c',cost:6,fn:eng_kalmanLevel},
+ {id:'ridge',name:'Ridge AR(3)',fam:'v',cost:12,fn:eng_ridgeAR3},
+ {id:'knn',name:'KNN analog windows',fam:'v',cost:18,fn:eng_knnAnalog}
+];
+const LAB_TOTCOST=LAB_ENGINES.reduce((s,e)=>s+e.cost,0);
+const LAB={series:null,src:'',results:null};
+
+/* ---- inputs ---- */
+function labMode(m){document.querySelectorAll('.mtab').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
+ document.querySelectorAll('.mpane').forEach(p=>p.classList.toggle('sel',p.dataset.m===m));}
+function mulSeed(seed){let s=(seed>>>0)||1;return ()=>{s=(s*1103515245+12345)>>>0;return s/4294967296;};}
+function labVals(){const g=id=>document.getElementById(id);
+ g('gNv').textContent=g('gN').value;g('gTv').textContent=(g('gT').value/100).toFixed(2);
+ g('gSv').textContent=(g('gS').value/100).toFixed(2);g('gRv').textContent=(g('gR').value/100).toFixed(2);
+ g('gKv').textContent=(g('gK').value/100).toFixed(2);
+ g('pHv').textContent=g('pH').value;g('pBv').textContent=g('pB').value+'%';
+ g('wAv').textContent=(g('wA').value/100).toFixed(2);g('wBv').textContent=(g('wB').value/100).toFixed(2);
+ g('wGv').textContent=(g('wG').value/100).toFixed(2);g('wDv').textContent=(g('wD').value/100).toFixed(2);}
+function genSeries(){labVals();const g=id=>+document.getElementById(id).value;
+ const n=g('gN'),trend=g('gT')/100,seas=g('gS')/100,noise=g('gR')/100,shock=g('gK')/100,seed=g('gSeed');
+ const rnd=mulSeed(seed);const m=24;let base=100,lvl=0;const arr=[];
+ for(let i=0;i<n;i++){
+  if(shock>0&&i===Math.floor(n*0.62))base+=shock*22;
+  let v=base+trend*0.25*i+seas*8*Math.sin(i*2*Math.PI/m)+seas*3*Math.sin(i*4*Math.PI/m+1.3);
+  lvl+=(rnd()-0.5)*noise*2.2;
+  v+=lvl+(rnd()-0.5)*noise*6;
+  arr.push(Math.round(v*100)/100);}
+ LAB.series=arr;LAB.src='gen:'+seed;drawPrev();}
+function labFromCSV(){const txt=document.getElementById('csvIn').value;
+ const vals=[];txt.split(/[\n;]+/).forEach(row=>{const cells=row.split(/[,\t]+/);
+  for(let i=cells.length-1;i>=0;i--){const v=parseFloat(cells[i]);if(isFinite(v)){vals.push(v);break;}}});
+ if(vals.length>=30){LAB.series=vals;LAB.src='csv';drawPrev();}}
+document.getElementById('fileIn').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;
+ const rd=new FileReader();rd.onload=()=>{document.getElementById('csvIn').value=String(rd.result).slice(0,200000);labFromCSV();LAB.src='file:'+f.name;drawPrev();};rd.readAsText(f);});
+function drawPrev(){const c=document.getElementById('dataPrev');if(!c||!LAB.series)return;
+ const d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=84;c.width=w*d;c.height=h*d;
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ const S=LAB.series,mn=Math.min(...S),mx=Math.max(...S),X=i=>4+(i/(S.length-1))*(w-8),Y=v=>h-8-((v-mn)/((mx-mn)||1))*(h-16);
+ x.strokeStyle='#3fae6a';x.lineWidth=1.2;x.beginPath();
+ for(let i=0;i<S.length;i++)i?x.lineTo(X(i),Y(S[i])):x.moveTo(X(i),Y(S[i]));x.stroke();
+ const hash=SHA256(S.join(','));
+ document.getElementById('dataMeta').textContent=S.length+' pt · min '+mn.toFixed(1)+' · max '+mx.toFixed(1)+' · sha256:'+hash.slice(0,32)+'…';}
+
+/* ---- run ---- */
+function labRun(){const S=LAB.series;const st=document.getElementById('outStatus');
+ if(!S||S.length<60){st.innerHTML=T('Servono almeno 60 punti: genera o incolla una serie più lunga.','At least 60 points are needed: generate or paste a longer series.');return;}
+ const btn=document.getElementById('runBtn');btn.disabled=true;
+ st.innerHTML='<span style="color:var(--gold)">'+T('In esecuzione nel browser…','Executing in the browser…')+'</span>';
+ setTimeout(()=>{try{labWork(S);}finally{btn.disabled=false;}},40);}
+function labWork(S){const g=id=>document.getElementById(id);
+ const h=+g('pH').value,cov=+g('pCov').value,budget=Math.max(1,Math.round(LAB_TOTCOST*(+g('pB').value)/100));
+ const w={a:+g('wA').value/100,b:+g('wB').value/100,g:+g('wG').value/100,d:+g('wD').value/100};
+ const n=S.length,nTe=Math.max(12,Math.floor(n*0.15)),nCa=Math.max(20,Math.floor(n*0.15)),nTr=n-nCa-nTe;
+ const stats=LAB_ENGINES.map(E=>{const t0=performance.now();const errs=[];
+  for(let i=0;i<nCa;i++){const f=E.fn(S.slice(0,nTr+i),1)[0];errs.push(Math.abs(f-S[nTr+i]));}
+  const ms=(performance.now()-t0)/nCa;
+  const mae=errs.reduce((a,b)=>a+b,0)/errs.length;
+  const sd=Math.sqrt(errs.reduce((s2,e)=>s2+(e-mae)*(e-mae),0)/errs.length);
+  return {id:E.id,name:E.name,fam:E.fam,cost:E.cost,mae,ms,sd};});
+ const nrm=(v,arr,inv)=>{const mn=Math.min(...arr),mx=Math.max(...arr);const x=(mx-mn)<1e-12?0.5:(v-mn)/(mx-mn);return inv?1-x:x;};
+ const maes=stats.map(s=>s.mae),mss=stats.map(s=>s.ms),sds=stats.map(s=>s.sd),costs=stats.map(s=>s.cost);
+ const st2=stats.map(s=>({id:s.id,cost:s.cost,acc:nrm(s.mae,maes,true),lat:nrm(s.ms,mss,false),en:nrm(s.cost,costs,false),rob:nrm(s.sd,sds,true)}));
+ const gate=gatingBudget(st2,budget,w);
+ const selSet=new Set(gate.selected);
+ // fusion weights: inverse squared calibration error among the selected
+ const ws={};let sw=0;
+ stats.filter(s=>selSet.has(s.id)).forEach(s=>{const e=1/Math.max(1e-6,Math.pow(s.mae,3));ws[s.id]=e;sw+=e;});
+ Object.keys(ws).forEach(k=>ws[k]/=sw);
+ const fmap=Object.fromEntries(LAB_ENGINES.map(E=>[E.id,E.fn]));
+ const fused=(tr,hh)=>{const out=new Array(hh).fill(0);
+  for(const id of gate.selected){const f=fmap[id](tr,hh);for(let i=0;i<hh;i++)out[i]+=ws[id]*f[i];}return out;};
+ const res=[];for(let i=0;i<nCa;i++)res.push(Math.abs(fused(S.slice(0,nTr+i),1)[0]-S[nTr+i]));
+ const q=conformalQ(res,cov);
+ let inb=0,fe=0;for(let i=0;i<nTe;i++){const f=fused(S.slice(0,nTr+nCa+i),1)[0];const e=Math.abs(f-S[nTr+nCa+i]);fe+=e;if(e<=q)inb++;}
+ const emp=inb/nTe,fusedMAE=fe/nTe;
+ const bestSingle=stats.reduce((a,b)=>a.mae<b.mae?a:b);
+ const fc=fused(S,h);
+ const selMs=stats.filter(s=>selSet.has(s.id)).reduce((a,b)=>a+b.ms,0);
+ const L1=SHA256(S.join(','));
+ const L2=SHA256(L1+JSON.stringify({h,cov,budget,w}));
+ const L3=SHA256(L2+JSON.stringify(stats.map(s=>[s.id,+s.mae.toFixed(5),+s.ms.toFixed(4)])));
+ const wr={};Object.keys(ws).forEach(k=>wr[k]=+ws[k].toFixed(5));
+ const L4=SHA256(L3+JSON.stringify({selected:gate.selected,weights:wr,used:gate.used}));
+ const L5=SHA256(L4+JSON.stringify({fc:fc.map(v=>+v.toFixed(4)),q:+q.toFixed(5)}));
+ LAB.results={when:new Date().toISOString(),n,src:LAB.src,splits:{train:nTr,calib:nCa,test:nTe},params:{h,cov,budgetPct:+g('pB').value,budget,weights:w},
+  stats,gate,fusionWeights:wr,conformal:{q,target:cov,empirical:emp},fusedMAE,bestSingle:{id:bestSingle.id,mae:bestSingle.mae},
+  forecast:fc,selMs,chain:{L1,L2,L3,L4,L5}};
+ renderOut();}
+
+/* ---- outputs ---- */
+function renderOut(){const R=LAB.results;if(!R)return;
+ document.getElementById('outStatus').innerHTML=T('Eseguito adesso su <b>'+R.n+'</b> punti (train '+R.splits.train+' · calibrazione '+R.splits.calib+' · test '+R.splits.test+'). Tutto ciò che segue è misurato in questa pagina.',
+  'Executed just now on <b>'+R.n+'</b> points (train '+R.splits.train+' · calibration '+R.splits.calib+' · test '+R.splits.test+'). Everything below is measured in this page.');
+ const covOK=R.conformal.empirical>=R.conformal.target-0.06;
+ document.getElementById('oMet').innerHTML=
+  '<div><div class="v gr">'+R.gate.selected.length+'/'+LAB_ENGINES.length+'</div><div class="k">'+T('MOTORI ACCESI DAL GATING','ENGINES IGNITED BY GATING')+'</div></div>'+
+  '<div><div class="v go">−'+Math.round(100*(1-R.gate.used/LAB_TOTCOST))+'%</div><div class="k">'+T('ENERGIA · PROXY DICHIARATO','ENERGY · DECLARED PROXY')+'</div></div>'+
+  '<div><div class="v '+(covOK?'gr':'go')+'">'+R.conformal.empirical.toFixed(2)+'</div><div class="k">'+T('COPERTURA EMPIRICA · TARGET ','EMPIRICAL COVERAGE · TARGET ')+R.conformal.target.toFixed(2)+'</div></div>'+
+  '<div><div class="v cy">'+R.fusedMAE.toFixed(2)+'</div><div class="k">'+T('MAE FUSIONE SUL TEST · MIGLIOR SINGOLO ','FUSED MAE ON TEST · BEST SINGLE ')+R.bestSingle.mae.toFixed(2)+'</div></div>';
+ const rows=[...R.gate.scores].sort((a,b)=>b.E-a.E).map(sc=>{const s=R.stats.find(x=>x.id===sc.id);
+  const on=R.gate.selected.includes(sc.id);
+  return '<tr><td>'+s.name+'</td><td style="color:'+rgba(FAMC[s.fam],1)+'">●</td><td>'+s.mae.toFixed(3)+'</td><td>'+(s.ms*1000).toFixed(1)+'</td><td>'+s.cost+'</td><td>'+sc.E.toFixed(3)+'</td><td class="'+(on?'on':'off')+'">'+(on?T('● acceso','● ignited'):T('○ riposo','○ idle'))+'</td></tr>';}).join('');
+ document.getElementById('lbT').innerHTML='<tr><th>'+T('MOTORE','ENGINE')+'</th><th></th><th>MAE</th><th>'+T('LAT · µS MISURATI','LAT · MEASURED µS')+'</th><th>'+T('COSTO','COST')+'</th><th>E(Mᵢ)</th><th>'+T('STATO','STATE')+'</th></tr>'+rows;
+ const C=R.chain;
+ document.getElementById('oChain').innerHTML=['L1 · INPUT','L2 · PARAMS','L3 · ENGINES','L4 · GATING','L5 · OUTPUT'].map((l,i)=>
+  '<div><b>'+l+'</b><span class="hh">sha256:'+[C.L1,C.L2,C.L3,C.L4,C.L5][i].slice(0,48)+'…</span></div>').join('');
+ document.getElementById('dlBtn').style.display='inline-block';
+ drawLabChart();}
+function drawLabChart(){const R=LAB.results,c=document.getElementById('labChart');if(!R||!c||!c.clientWidth)return;
+ const d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,hh=280;c.width=w*d;c.height=hh*d;
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,hh);
+ const S=LAB.series,tail=Math.min(220,S.length),H=S.slice(-tail),F=R.forecast,q=R.conformal.q;
+ const all=H.concat(F.map(v=>v+q)).concat(F.map(v=>v-q));
+ const mn=Math.min(...all),mx=Math.max(...all),N2=tail+F.length;
+ const X=i=>44+(i/(N2-1))*(w-58),Y=v=>hh-26-((v-mn)/((mx-mn)||1))*(hh-46);
+ x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;x.font='9px ui-monospace';x.fillStyle='rgba(255,255,255,.35)';
+ for(let k2=0;k2<=4;k2++){const v=mn+(mx-mn)*k2/4,y=Y(v);x.beginPath();x.moveTo(44,y);x.lineTo(w-14,y);x.stroke();x.fillText(v.toFixed(0),6,y+3);}
+ x.strokeStyle='rgba(201,162,63,.5)';x.setLineDash([4,4]);x.beginPath();x.moveTo(X(tail-1),18);x.lineTo(X(tail-1),hh-20);x.stroke();x.setLineDash([]);
+ x.fillStyle='rgba(201,162,63,.8)';x.fillText(T('oggi','now'),X(tail-1)+5,24);
+ x.beginPath();
+ for(let i=0;i<F.length;i++){const px=X(tail+i);i?x.lineTo(px,Y(F[i]+q)):x.moveTo(px,Y(F[i]+q));}
+ for(let i=F.length-1;i>=0;i--)x.lineTo(X(tail+i),Y(F[i]-q));
+ x.closePath();x.fillStyle='rgba(63,174,106,.14)';x.fill();
+ x.strokeStyle='rgba(233,238,234,.75)';x.lineWidth=1.3;x.beginPath();
+ for(let i=0;i<tail;i++)i?x.lineTo(X(i),Y(H[i])):x.moveTo(X(i),Y(H[i]));x.stroke();
+ x.strokeStyle='#3fae6a';x.lineWidth=1.8;x.beginPath();x.moveTo(X(tail-1),Y(H[tail-1]));
+ for(let i=0;i<F.length;i++)x.lineTo(X(tail+i),Y(F[i]));x.stroke();
+ x.fillStyle='rgba(63,174,106,.9)';x.fillText(T('previsione ± banda conformal q='+q.toFixed(2),'forecast ± conformal band q='+q.toFixed(2)),X(tail-1)+5,hh-8);}
+function labDownload(){const R=LAB.results;if(!R)return;
+ const blob=new Blob([JSON.stringify(R,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='ennous_run_'+R.chain.L5.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+
+/* ---- code viewer ---- */
+const CODE_ITEMS=LAB_ENGINES.map(E=>({name:E.name,fam:E.fam,tag:'cost '+E.cost,fn:E.fn}))
+ .concat([{name:'Gating a budget · L4',fam:'o',tag:'layer',fn:gatingBudget},{name:'Conformal quantile',fam:'o',tag:'calibration',fn:conformalQ},{name:'Season detector',fam:'c',tag:'util',fn:detectSeason}]);
+let codeSel=9;
+function buildCodeList(){const box=document.getElementById('codeList');if(!box)return;box.innerHTML='';
+ CODE_ITEMS.forEach((it,i)=>{const b=document.createElement('button');b.className='citem'+(i===codeSel?' sel':'');
+  b.innerHTML='<span>'+it.name+'</span><i style="color:'+rgba(FAMC[it.fam],1)+'">'+it.tag+'</i>';
+  b.onclick=()=>{codeSel=i;buildCodeList();showCode();};box.appendChild(b);});showCode();}
+function showCode(){const it=CODE_ITEMS[codeSel];if(!it)return;
+ document.getElementById('codeName').textContent=it.name;
+ document.getElementById('codeCost').textContent=T('estratto a runtime · fn.toString()','extracted at runtime · fn.toString()');
+ document.getElementById('codeSrc').textContent=it.fn.toString();}
+
+window.addEventListener('resize',()=>{try{drawPrev();drawLabChart();}catch(e){}});
+genSeries();buildCodeList();
+setTimeout(()=>{try{labRun();}catch(e){}},600);
+
 /* ===== reveal + problem cards ===== */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px 100px 0px'});
 document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
@@ -690,7 +1137,8 @@ document.querySelectorAll('#problem .q').forEach(c=>{c.setAttribute('tabindex','
  const tg=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o?'true':'false');};
  c.addEventListener('click',tg);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
 
-window.renderI18n=function(){buildChips();renderBottom();setPlaceholder();renderReason();buildMI2();if(!leapDone)buildLEAP2();if(selNode>=0)renderPanel(selNode);};
+window.renderI18n=function(){buildChips();renderBottom();setPlaceholder();renderReason();buildMI2();if(!leapDone)buildLEAP2();if(selNode>=0)renderPanel(selNode);
+ try{buildCodeList();if(LAB.results)renderOut();}catch(e){}};
 (function(){var b=document.getElementById('langTog');
  function setLang(l){document.documentElement.classList.toggle('en',l==='en');b.textContent=l==='en'?'IT':'EN';
   try{localStorage.ennousPlatLang=l;}catch(e){}window.renderI18n();}
