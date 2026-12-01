@@ -2,7 +2,7 @@
    Poi sezioni a fondo pieno, leggibili: problema, soluzione in sei passi con la scena dietro, vantaggi, domande, contatti. */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: #02030a; color: var(--testo);
@@ -173,7 +173,10 @@ footer .marca-sep, footer .marca-casa { color: var(--testo2); }
   #lingua { margin-left: auto; }
   .legale { margin: 0; }
 }
-@media (max-width: 480px) { .marca { letter-spacing: .3em; } .testata { gap: 12px; } #snd { display: none !important; } }
+@media (max-width: 480px) { .marca { letter-spacing: .3em; } .testata { gap: 12px; } #snd { font-size: 0; letter-spacing: 0; width: 36px; height: 36px; padding: 0; display: inline-grid; place-items: center; flex: none; }
+  #snd::before { content: "♪"; font: 500 17px/1 Inter, sans-serif; color: var(--testo); }
+  #snd[aria-pressed="false"]::before { content: "♪"; opacity: .45; text-decoration: line-through; } }
+@media (max-width: 360px) { .marca { letter-spacing: .18em; } .testata { gap: 8px; } }
 
 /* ---------- laser: un filo di luce gira intorno al riquadro sotto il mouse ---------- */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }

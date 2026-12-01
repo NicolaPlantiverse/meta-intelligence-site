@@ -111,8 +111,11 @@ if (G.ok) {
 /* ======================= impaginazione: rete, scala del tempo, pannello ======================= */
 let W, H, CX, CY, RMAX, wide, TLR = {x: 0, y: 0, w: 0, h: 0}, RT, LV = [];
 const panel = $('panel'), tlBox = $('tl'), tlc = $('tlc'), tx = tlc.getContext('2d'), eroe = $('inizio');
+// larghezza e altezza dello schermo, non della pagina disposta: sui telefoni innerWidth cresce se qualcosa sfora
+const schermoW = () => document.documentElement.clientWidth || innerWidth;
+const schermoH = () => document.documentElement.clientHeight || innerHeight;
 function layout() {
-  W = innerWidth; H = innerHeight;
+  W = schermoW(); H = schermoH();
   const DPR = Math.min(2.5, devicePixelRatio || 1), top = 72, bottom = H - 24, gutter = Math.max(16, W * .05);
   wide = W >= 860 && W / H > 1.12;
   radice.classList.toggle('stretto', !wide);
@@ -148,7 +151,7 @@ function layout() {
   G.COMP.uniforms.res.value.set(w, h); U.uS.value = H / 400 * 2 * DPR; U.uD.value = DPR;
 }
 let lastW = 0;
-addEventListener('resize', () => { if (wide === false && Math.abs(innerWidth - lastW) < 2 && Math.abs(innerHeight - H) < 140) return; lastW = innerWidth; layout(); });
+addEventListener('resize', () => { if (wide === false && Math.abs(schermoW() - lastW) < 2 && Math.abs(schermoH() - H) < 140) return; lastW = schermoW(); layout(); });
 function pass(m, target) { G.QUAD.material = m; G.renderer.setRenderTarget(target); G.renderer.render(G.FSQ, G.OC); }
 function draw() {
   G.renderer.setRenderTarget(RT); G.renderer.render(G.scene, G.camera);
@@ -368,14 +371,14 @@ function audioInit() {
 }
 const SCALE = [440, 493.9, 554.4, 659.3, 740, 880, 987.8, 1108.7, 1318.5];
 function ping(u) {
-  if (!AC || !soundOn || audioDone) return; const t = AC.currentTime; if (t - lastPing < .085) return; lastPing = t;
+  if (!AC || !soundOn || audioDone || AC.state !== 'running') return; const t = AC.currentTime; if (t - lastPing < .085) return; lastPing = t;
   const f = SCALE[Math.min(SCALE.length - 1, Math.floor(clamp(u) * SCALE.length))] * (rnd() < .22 ? .5 : 1);
   const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
   o.connect(g).connect(fx); o.start(t); o.stop(t + 1.5);
 }
 function swell() {
-  if (!AC || !soundOn || audioDone) return; const t = AC.currentTime;
+  if (!AC || !soundOn || audioDone || AC.state !== 'running') return; const t = AC.currentTime;
   lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime(2600, t, 1.4);
   [220, 277.2, 329.6, 493.9, 659.3, 880].forEach((f, i) => {
     const o = AC.createOscillator(), g = AC.createGain(); o.type = i < 3 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = (rnd() - .5) * 8;
@@ -384,7 +387,7 @@ function swell() {
   });
 }
 function whoosh() {
-  if (!AC || !soundOn || audioDone) return; const t = AC.currentTime, len = 3.2;
+  if (!AC || !soundOn || audioDone || AC.state !== 'running') return; const t = AC.currentTime, len = 3.2;
   const buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
   const src = AC.createBufferSource(); src.buffer = buf;
@@ -393,13 +396,20 @@ function whoosh() {
   const g = AC.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .9); g.gain.linearRampToValueAtTime(0, t + len);
   src.connect(bp).connect(g).connect(master); src.start(t);
 }
-function audioOff() {
+function audioOff(durata = 2.4) {
+  if (audioDone) return;
   audioDone = true; snd.hidden = true;
   if (!AC) return; const t = AC.currentTime;
-  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + 2.4);
-  setTimeout(() => { try { AC.suspend(); } catch (e) {} }, 2600);
+  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t);
+  master.gain.setTargetAtTime(0, t, durata / 4);   // discesa morbida, quasi a zero dopo «durata» secondi
+  setTimeout(() => { try { AC.suspend(); } catch (e) {} }, durata * 1000 + 600);
 }
-function segnaSuono() { snd.textContent = AC && soundOn ? L('Suono sì', 'Sound on') : L('Suono no', 'Sound off'); snd.setAttribute('aria-pressed', String(!!(AC && soundOn))); }
+function segnaSuono() { snd.textContent = AC && soundOn ? L('Suono sì', 'Sound on') : L('Suono no', 'Sound off'); snd.setAttribute('aria-pressed', String(!!(AC && soundOn))); snd.setAttribute('aria-label', AC && soundOn ? L('Suono attivo: tocca per spegnerlo', 'Sound on: tap to turn it off') : L('Suono spento: tocca per accenderlo', 'Sound off: tap to turn it on')); }
+// suono di default: il browser lo lascia partire solo dopo il primo gesto del visitatore
+function sblocca() { if (AC && !audioDone && AC.state === 'suspended') AC.resume().catch(() => {}); }
+['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, sblocca, { capture: true, passive: true }));
+// solo per la prima pagina: scorrendo giù il suono sfuma e non torna
+addEventListener('scroll', () => { if (!audioDone && scrollY > schermoH() * .35) audioOff(); }, { passive: true });
 snd.addEventListener('click', () => {
   if (!AC) { audioInit(); return; }
   soundOn = !soundOn; segnaSuono();
@@ -431,7 +441,7 @@ function enqueue(p) {
   queue.splice(lo, 0, p);
 }
 function semina() {
-  const n = innerWidth < 700 ? 560 : 820, y0 = 2014, y1 = 2026.9, tot = PESI.reduce((a, b) => a + b, 0);
+  const n = schermoW() < 700 ? 560 : 820, y0 = 2014, y1 = 2026.9, tot = PESI.reduce((a, b) => a + b, 0);
   for (let k = 0; k < n; k++) {
     let t = y0 + (y1 - y0) * Math.pow(rnd(), .6), x = rnd() * tot, a = 0;
     while (x > PESI[a] && a < PESI.length - 1) { x -= PESI[a]; a++; }
@@ -443,7 +453,7 @@ function semina() {
 }
 function avvia(conSuono) {
   if (mode !== 'soglia') return;
-  if (conSuono) audioInit(); else { snd.hidden = false; segnaSuono(); }
+  audioInit(); snd.hidden = false; segnaSuono();
   mode = 'build'; semina(); readStart = T(); $('tl').classList.add('on'); show('vBuild'); $('salta').hidden = false;
   say('a', 'I tuoi dati entrano, dal più vecchio', 'Your data comes in, oldest first');
 }
@@ -477,8 +487,9 @@ function frame() {
     if (!flags.wave && now >= T_WAVE) { flags.wave = 1; whoosh(); say('e', 'Si accende', 'It lights up'); }
     if (!flags.swell && now >= T_WAVE + 1.1) { flags.swell = 1; swell(); buildModels(now + .3); say('g', 'Intorno nasce la seconda rete: i modelli', 'Around it, the second network is born: the models'); }
     if (!flags.hello && now >= T_HELLO) { flags.hello = 1; mode = 'vivo'; hello(); applica(stato, true); }
-    if (!flags.mute && now >= T_HELLO + 4) { flags.mute = 1; audioOff(); }
   }
+  // le reti sono formate: il suono svanisce piano (fuori dal blocco di costruzione, che si ferma quando la rete è viva)
+  if (!flags.mute && T_HELLO !== null && now >= T_HELLO + 1.5) { flags.mute = 1; audioOff(8); }
   if (mode === 'vivo' && stato === 'vivo' && now > prossima) domandaViva(now);
 
   if (G.ok && visibile) {
@@ -608,7 +619,7 @@ window.Rete = {
 };
 
 /* ---------- avvio: la soglia, poi la rete parte da sola se nessuno tocca ---------- */
-lastW = innerWidth; layout(); requestAnimationFrame(frame);
+lastW = schermoW(); layout(); requestAnimationFrame(frame);
 show('vSoglia');
 setTimeout(() => avvia(false), 3200);
 })();

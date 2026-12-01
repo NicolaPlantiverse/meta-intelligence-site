@@ -11,12 +11,6 @@
     "definizione": "metodi distinti con almeno un'implementazione verificata; le varianti dello stesso metodo contano una volta"
    },
    {
-    "id": "metodi_registrati",
-    "valore": 420,
-    "unita": "metodi",
-    "definizione": "metodi registrati nel catalogo, compresi quelli in coda di verifica"
-   },
-   {
     "id": "famiglie",
     "valore": 85,
     "unita": "famiglie",
@@ -48,17 +42,6 @@
     "unita": "casi",
     "n": 30,
     "definizione": "casi in cui la copertura misurata dell'intervallo sta entro la tolleranza dichiarata"
-   },
-   {
-    "id": "esiti_contro_miglior_singolo",
-    "valore": {
-     "meglio": 0,
-     "pari": 24,
-     "peggio": 6
-    },
-    "unita": "casi",
-    "n": 30,
-    "definizione": "errore del governo contro il miglior singolo scelto a posteriori: meglio, pari o peggio con intervallo al 95%"
    }
   ]
  }
